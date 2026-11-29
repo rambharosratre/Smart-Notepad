@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1769aa">
+<meta name="description" content="Smart Notepad - Hindi and English notes, folders and diary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Smart Notepad</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">✎</div><div><b>Smart Notepad</b><small>आपके नोट्स, आपकी फाइलें</small></div></div>
+  <div class="top-actions">
+    <button id="themeBtn" class="iconbtn" title="थीम">☼</button>
+    <button id="settingsBtn" class="iconbtn" title="सेटिंग्स">⚙</button>
+    <button id="lockBtn" class="iconbtn" title="लॉक करें">🔒</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <button class="nav active" data-view="notes">📝 <span>मेरे नोट्स</span></button>
+    <button class="nav" data-view="files">📁 <span>मेरी फाइलें</span></button>
+    <button class="nav" data-view="trash">🗑 <span>कूड़ादान</span></button>
+    <div class="side-sep"></div>
+    <button id="newFolderBtn" class="nav">＋ <span>नया फोल्डर</span></button>
+    <div class="side-note">डेटा इसी डिवाइस के ब्राउज़र में सेव होता है।</div>
+  </aside>
+  <main>
+    <section class="toolbar">
+      <div><h1 id="pageTitle">मेरे नोट्स</h1><p id="pageSub">अपने विचार लिखें और सुरक्षित रखें</p></div>
+      <div class="toolbar-actions">
+        <input id="search" type="search" placeholder="🔎 खोजें..." aria-label="खोजें">
+        <button id="newNoteBtn" class="primary">＋ नया नोट</button>
+      </div>
+    </section>
+    <section id="notesView" class="view">
+      <div class="folder-toolbar"><div id="folderCrumb" class="crumb"></div><button id="allFoldersBtn" class="folder-toggle">📁 फोल्डर</button></div><div id="folderList" class="folder-grid hidden"></div><div class="note-view-switch"><label>नोट देखने का तरीका <select id="noteViewMode"><option value="card">छोटा कार्ड (अभी जैसा)</option><option value="full">बड़ा कार्ड</option><option value="expanded">बिना क्लिक पूरा लेख (सूची में)</option></select></label></div>
+      <div class="note-actions-bar"><div class="note-actions-left"><button id="noteActionsToggle" class="light">☰ नोट विकल्प</button><span id="selectionCount">कोई नोट नहीं चुना</span></div><div id="noteActionsMenu" class="note-actions-menu hidden"><button id="editSelectedNote">✏️ बदलाव करें</button><button id="moveSelectedNotes">📂 फोल्डर में भेजें</button><button id="deleteSelectedNotes" class="danger">🗑 हटाएँ</button><button id="selectAllNotesBtn">☑ सभी चुनें</button><button id="downloadSelectedNotes">⬇ चुने नोट डाउनलोड करें</button><button id="pdfSelectedNote">📄 PDF बनाएँ</button></div></div>
+      <div id="noteList" class="note-grid"></div>
+      <div id="emptyNotes" class="empty">📝<b>अभी कोई नोट नहीं है</b><span>नया नोट दबाकर लिखना शुरू करें।</span></div>
+    </section>
+    <section id="filesView" class="view hidden">
+      <div class="panel">
+        <div class="panel-head"><div><h2>मेरी फाइलें</h2><p>इस डिवाइस से फोटो, वीडियो और दस्तावेज चुनें</p></div>
+          <label class="primary filepick">＋ फाइल जोड़ें<input id="fileInput" type="file" multiple></label>
+        </div>
+        <div id="fileList" class="file-list"></div>
+        <div id="emptyFiles" class="empty compact">📂<b>अभी कोई फाइल नहीं जोड़ी गई</b></div>
+      </div>
+    </section>
+    <section id="trashView" class="view hidden">
+      <div class="panel"><div class="panel-head"><div><h2>कूड़ादान</h2><p>हटाए गए नोट यहाँ मिलेंगे</p></div><button id="emptyTrash" class="danger">कूड़ादान खाली करें</button></div><div id="trashList" class="note-grid"></div></div>
+    </section>
+    <section id="editorView" class="view hidden">
+      <div class="editor-panel">
+        <div class="editor-head">
+          <button id="backBtn" class="light">← वापस</button>
+          <button id="insertFileBtn" class="light">📎 फाइल</button><input id="insertFileInput" type="file" multiple hidden>
+          <div class="editor-actions">
+            <button id="voiceBtn" class="light">🎙 बोलकर लिखें</button>
+            <button id="cameraBtn" class="light">📷 कैमरा</button>
+            <button id="cropInlineBtn" class="light">✂️ फोटो क्रॉप</button>
+            <button id="calcBtn" class="light">🧮 कैलकुलेटर</button>
+            <button id="saveNoteBtn" class="primary">सेव करें</button>
+          </div>
+        </div>
+        <input id="noteTitle" class="title-input" placeholder="नोट का शीर्षक">
+        <div class="editor-meta"><span id="saveStatus">नया नोट</span><select id="noteFolder"><option value="">मुख्य फोल्डर</option></select></div>
+        <div class="note-date-row"><label for="noteDate">तारीख</label><input id="noteDate" type="date"></div>
+        <div id="noteBody" class="note-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="यहाँ अपना नोट लिखें..."></div>
+        <p class="hint">फोटो जहाँ चाहिए वहाँ लिखने की जगह टैप करें, फिर कैमरा दबाएँ। फोटो उसी जगह नोट के बीच आ जाएगी।</p>
+        <div id="attachments" class="attachments"></div>
+        <div class="editor-foot"><span>बदलाव अपने आप इस डिवाइस में सेव होते हैं।</span><button id="pdfBtn" class="light">PDF / प्रिंट</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="settingsModal" class="modal hidden"><div class="modal-card">
+  <div class="modal-head"><h2>⚙ सेटिंग्स</h2><button class="close" data-close="settingsModal">✕</button></div>
+  <label>भाषा <select id="language"><option value="hi">हिंदी</option><option value="en">English</option></select></label>
+  <label>लिखाई का आकार (1 से 10) <select id="fontSize"><option value="14">1 - बहुत छोटा</option><option value="16">2 - छोटा</option><option value="18">3 - सामान्य</option><option value="20">4</option><option value="22">5</option><option value="24">6 - बड़ा</option><option value="27">7</option><option value="30">8 - बहुत बड़ा</option><option value="34">9</option><option value="38">10 - सबसे बड़ा</option></select></label>
+  <label class="switchline">डार्क मोड <input id="darkMode" type="checkbox"></label>
+  <label class="switchline">बोलकर लिखने का बटन <input id="voiceSetting" type="checkbox" checked></label>
+  <label class="switchline">कैलकुलेटर बटन <input id="calcSetting" type="checkbox" checked></label>
+  <hr>
+  <div class="backup-row"><button id="exportBtn" class="primary">⬇ बैकअप डाउनलोड</button><label class="light filepick">⬆ बैकअप वापस लाएँ<input id="importInput" type="file" accept=".json,application/json"></label></div>
+  <p class="hint">यह स्थानीय बैकअप है। असली ऑनलाइन ऑटो-बैकअप के लिए सुरक्षित क्लाउड सर्वर/सेवा जोड़नी होगी।</p>
+  <button class="danger full" id="clearData">इस डिवाइस का सारा डेटा मिटाएँ</button>
+</div></div>
+
+<div id="calcModal" class="modal hidden"><div class="modal-card calc-card">
+  <div class="modal-head"><h2>🧮 कैलकुलेटर</h2><button class="close" data-close="calcModal">✕</button></div>
+  <input id="calcDisplay" class="calc-display" value="0" readonly>
+  <div class="calc-grid">
+    <button data-calc="C" class="danger">C</button><button data-calc="⌫">⌫</button><button data-calc="%">%</button><button data-calc="/">÷</button>
+    <button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="*">×</button>
+    <button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="-">−</button>
+    <button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="+">+</button>
+    <button data-calc="0" class="wide">0</button><button data-calc=".">.</button><button data-calc="=" class="primary">=</button>
+  </div>
+</div></div>
+<div id="noteViewModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2 id="viewNoteTitle">नोट देखें</h2><button class="close" data-close="noteViewModal">✕</button></div><div id="viewNoteContent" class="note-view-content"></div><p id="viewNoteDate" class="hint"></p><button id="viewEditBtn" class="primary full">✏️ बदलाव करें</button></div></div>
+<div id="cropModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2>फोटो क्रॉप करें</h2><button class="close" data-close="cropModal">✕</button></div><canvas id="cropCanvas"></canvas><p class="hint">कैमरे की तरह: बीच के हिस्से को खिसकाएँ और किनारों/कोनों को खींचकर आकार बदलें। मूल फोटो सुरक्षित रहेगी।</p><button id="cropSave" class="primary full">क्रॉप कॉपी लगाएँ</button></div></div>
+<input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+<div id="pinModal" class="modal hidden"><div class="modal-card pin-card">
+  <div class="modal-head"><h2 id="pinHeading">🔐 PIN सुरक्षा</h2></div>
+  <p id="pinMessage" class="hint">ऐप खोलने के लिए 4 अंकों का PIN बनाएँ।</p>
+  <label class="pin-label">4 अंकों का PIN <input id="pinInput" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="••••"></label>
+  <label id="pinConfirmWrap" class="pin-label">PIN दोबारा लिखें <input id="pinConfirm" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="••••"></label>
+  <label id="recoveryWrap" class="pin-label hidden">रिकवरी कोड <input id="recoveryInput" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="8 अंकों का कोड"></label>
+<p id="recoveryInfo" class="hint">PIN भूलने पर रिकवरी कोड से नया PIN बनाया जा सकेगा।</p>
+<button id="forgotPinBtn" class="light full">PIN भूल गए? रिकवरी करें</button>
+<button id="resetPinBtn" class="light full hidden">रिकवरी कोड नहीं है? PIN रीसेट करें (नोट सुरक्षित रहेंगे)</button>
+<button id="pinAction" class="primary full">PIN सेव करें</button><p id="recoveryCodeDisplay" class="hint hidden"></p>
+</div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }</script>
+</body></html>
