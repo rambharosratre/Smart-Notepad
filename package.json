@@ -5,8 +5,8 @@
   "private": true,
   "description": "Personal Smart Notepad",
   "scripts": {
-    "build": "mkdir -p www && cp index.html app.js style.css manifest.webmanifest sw.js www/ && cp -r icons www/"
-  },
+    "build": "mkdir -p www && cp index.html app.js style.css manifest.webmanifest sw.js www/"
+   ,
   "dependencies": {
     "@capacitor/core": "7.4.3"
   },
