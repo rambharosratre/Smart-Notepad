@@ -1,0 +1,17 @@
+
+{
+  "name": "smart-notepad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal Smart Notepad",
+  "scripts": {
+    "build": "mkdir -p www && cp index.html app.js style.css manifest.webmanifest sw.js www/ && cp -r icons www/"
+  },
+  "dependencies": {
+    "@capacitor/core": "7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3",
+    "@capacitor/android": "7.4.3"
+  }
+}
